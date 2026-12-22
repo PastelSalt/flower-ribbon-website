@@ -1,5 +1,8 @@
 # flower-ribbon-website
 
+**Status: maintenance mode** (since 2026-12-22). Do only what is asked: fixes, dependency and compatibility updates,
+release version changes and documentation. No new pages, features or redesigns unless the user asks for them.
+
 Static Astro site for Flower Ribbon (https://flower-ribbon.vercel.app/). Node 24. No backend.
 
 Read `README.md` first (where things live). The app itself is the sibling project `flower-ribbon` (in maintenance mode).

@@ -3,9 +3,11 @@
 Static marketing site for [Flower Ribbon](https://github.com/PastelSalt/flower-ribbon), live at <https://flower-ribbon.vercel.app/>.
 Astro 7, no backend, no client framework. Made by [Moeko Works](https://moekoworks.vercel.app/).
 
+> **Maintenance mode.** The site is complete. Expect only fixes, dependency updates and new release versions.
+
 ## Design
 Inspired by Mami Tomoe's tea-party elegance from *Puella Magi Madoka Magica*, but built as a printed tea-room menu: paper grain, flat mustard/oxblood colour, ink outlines with hard offset shadows, checkerboard tiles, taped-down screenshots, a ribbon and a flower soul gem. Type is Bodoni Moda, Libre Caslon Text and Special Elite. All artwork is drawn from scratch in SVG
-for this site; no series artwork is used. The footer says the site is a fan tribute and not affiliated.
+for this site; no series artwork is used.
 
 ## Run
 ```powershell
