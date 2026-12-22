@@ -36,4 +36,4 @@ and `SHA256SUMS.txt` attached, then change `appVersion`, or the buttons will 404
 ## Deploy
 Vercel project `flower-ribbon`, framework Astro, output `dist`. `vercel.json` adds security headers and long caching for `/_astro/*`.
 
-The GitHub repository is not connected to Vercel, so pushing does not deploy. Publish from this folder with `vercel deploy --prod`.
+The GitHub repository (`PastelSalt/flower-ribbon-website`) is connected to Vercel: pushing to `main` publishes the live site. Do not connect the app repository to this project, and do not run `vercel deploy` from the app folder.
