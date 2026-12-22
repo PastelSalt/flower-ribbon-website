@@ -34,3 +34,5 @@ The buttons point to `https://github.com/PastelSalt/flower-ribbon/releases/lates
 
 ## Deploy
 Vercel project `flower-ribbon`, framework Astro, output `dist`. `vercel.json` adds security headers and long caching for `/_astro/*`.
+
+No Git repository is connected, so pushing does not deploy. Publish from this folder with `vercel deploy --prod`.
