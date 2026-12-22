@@ -1,0 +1,36 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { site } from "../data/site";
+---
+<Legal
+  title="Licences and credits"
+  path="/licences"
+  description="Licences for Flower Ribbon and for the fonts and libraries used by the app and website."
+  intro="Flower Ribbon is open source, and it is built with other people's open work."
+>
+  <h2>Flower Ribbon</h2>
+  <p>Copyright &copy; 2026 PastelSalt. The app and its source code are available under either of these, at your choice:</p>
+  <ul>
+    <li><a href={`${site.repoUrl}/blob/main/LICENSE-MIT`} rel="noopener">MIT License</a></li>
+    <li><a href={`${site.repoUrl}/blob/main/LICENSE-APACHE`} rel="noopener">Apache License 2.0</a></li>
+  </ul>
+
+  <h2>Inside the app</h2>
+  <p>The app is written in Rust and uses Tauri 2 with other open-source libraries. The exact packages and versions are listed in <a href={`${site.repoUrl}/blob/main/Cargo.lock`} rel="noopener">Cargo.lock</a>, and each keeps its own licence.</p>
+
+  <h2>Fonts on this site</h2>
+  <ul>
+    <li>Bodoni Moda: SIL Open Font License 1.1</li>
+    <li>Libre Caslon Text: SIL Open Font License 1.1</li>
+    <li>Special Elite: Apache License 2.0</li>
+  </ul>
+
+  <h2>Software behind this site</h2>
+  <ul>
+    <li><a href="https://astro.build/" rel="noopener">Astro</a>: MIT License</li>
+    <li><a href="https://gsap.com/" rel="noopener">GSAP</a>: <a href="https://gsap.com/standard-license" rel="noopener">GreenSock standard "no charge" licence</a></li>
+  </ul>
+
+  <h2>Names and logos</h2>
+  <p>The Flower Ribbon and Moeko Works names and logos belong to their owners, and the software licences do not grant the right to use them as your own. Windows, Edge and WebView2 are trademarks of Microsoft. GitHub and Vercel are trademarks of their owners. Flower Ribbon is not affiliated with or endorsed by any of them.</p>
+</Legal>

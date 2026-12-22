@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+
+import { sections } from "../data/technical";
+import { site } from "../data/site";
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+---
+<Base title="Technical details" description="How Flower Ribbon works, step by step: Argon2id, BLAKE3, XChaCha20-Poly1305, scattering, HILL and syndrome-trellis codes, JPEG coefficients, compression and more." path="/technical">
+  <section class="tech-hero">
+    <div class="wrap">
+      <p class="sec-label">The back of the menu</p>
+      <h1>How it <span class="ital">really</span> works</h1>
+      <p class="lede">A plain explanation first, then the exact numbers. This is the same text you will find inside the app, on its About page. Version {site.appVersion}.</p>
+    </div>
+  </section>
+  <div class="checker" aria-hidden="true"></div>
+  <section class="tech-body">
+    <div class="wrap tech-grid">
+      <aside class="toc" aria-label="On this page">
+        <p class="type">Contents</p>
+        <ol>{sections.map(([t], i) => <li><a href={`#${slug(t)}`}><span class="type">{String(i + 1).padStart(2, "0")}</span>{t}</a></li>)}</ol>
+        <div class="toc-btns">
+          <button class="mini" id="open-all">Open all</button><button class="mini" id="close-all">Close all</button>
+        </div>
+      </aside>
+      <div class="doc">
+        {sections.map(([t, html], i) => (
+          <details class="sec" id={slug(t)} open={i === 0}>
+            <summary><span class="num type">{String(i + 1).padStart(2, "0")}</span>{t}</summary>
+            <div class="sec-body" set:html={html}></div>
+          </details>
+        ))}
+        <p class="back type"><a href="/">&larr; Back to the home page</a> &middot; <a href={site.repoUrl} rel="noopener">Read the source</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const all = () => document.querySelectorAll<HTMLDetailsElement>("details.sec");
+  document.getElementById("open-all")?.addEventListener("click", () => all().forEach((d) => (d.open = true)));
+  document.getElementById("close-all")?.addEventListener("click", () => all().forEach((d) => (d.open = false)));
+  // Open the section a link points at
+  const openHash = () => { const h = location.hash.slice(1); if (!h) return; const el = document.getElementById(h); if (el instanceof HTMLDetailsElement) el.open = true; };
+  addEventListener("hashchange", openHash); openHash();
+  // Highlight the section being read
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>(".toc a").forEach((a) => links.set(a.getAttribute("href")!.slice(1), a));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((l) => l.removeAttribute("aria-current")); links.get(e.target.id)?.setAttribute("aria-current", "true"); } }), { rootMargin: "-20% 0px -70% 0px" });
+  all().forEach((d) => io.observe(d));
+</script>
+
+<style>
+  .tech-hero { padding-top: clamp(44px, 6vw, 88px); padding-bottom: clamp(36px, 5vw, 64px); }
+  .tech-hero .wrap { display: grid; gap: 18px; }
+  .tech-hero .lede { max-width: 60ch; }
+  .tech-body { padding-top: clamp(36px, 5vw, 64px); }
+  .tech-grid { display: grid; grid-template-columns: 270px 1fr; gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow: auto; padding: 20px 18px; background: var(--card); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .toc > p { margin: 0 0 10px; color: var(--accent-text); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; }
+  .toc a { display: flex; gap: 10px; padding: 7px 4px; color: var(--ink); text-decoration: none; font-size: .95rem; line-height: 1.35; border-bottom: 1px dotted var(--ink-soft); }
+  .toc a .type { color: var(--accent-text); flex: none; padding-top: 2px; }
+  .toc a:hover, .toc a[aria-current="true"] { background: var(--mustard); color: #21160e; }
+  .toc a:hover .type, .toc a[aria-current="true"] .type { color: #21160e; }
+  .toc-btns { display: flex; gap: 8px; margin-top: 16px; }
+  .mini { font: 400 .74rem var(--font-type); text-transform: uppercase; letter-spacing: .08em; padding: 7px 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .mini:hover { background: var(--mustard); color: #21160e; }
+  .sec { border-top: 3px double var(--ink); scroll-margin-top: 90px; }
+  .sec:last-of-type { border-bottom: 3px double var(--ink); }
+  .sec summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 18px; padding: 22px 4px; font: 700 clamp(1.25rem, 2.3vw, 1.65rem)/1.2 var(--font-display); }
+  .sec summary::-webkit-details-marker { display: none; }
+  .sec summary::after { content: "+"; margin-left: auto; font: 400 1.8rem var(--font-type); }
+  .sec[open] summary::after { content: "\2212"; }
+  .sec summary:hover { background: color-mix(in srgb, var(--mustard) 25%, transparent); }
+  .num { color: var(--accent-text); flex: none; }
+  .sec-body { padding: 0 4px 30px 56px; }
+  .sec-body :global(p) { color: var(--ink-soft); max-width: 68ch; }
+  .sec-body :global(.tech-table) { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .sec-body :global(.tech-table th) { text-align: left; vertical-align: top; width: 26%; padding: 12px 16px 12px 0; font-weight: 700; border-top: 1px solid var(--ink-soft); }
+  .sec-body :global(.tech-table td) { padding: 12px 0; border-top: 1px solid var(--ink-soft); color: var(--ink-soft); }
+  .sec-body :global(.tech-table tr:first-child th), .sec-body :global(.tech-table tr:first-child td) { border-top: 0; }
+  .sec-body :global(code) { font-family: var(--font-type); font-size: .86em; background: color-mix(in srgb, var(--mustard) 35%, transparent); padding: 1px 6px; color: var(--ink); overflow-wrap: anywhere; }
+  .sec-body :global(.tech-steps), .sec-body :global(.tech-list) { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--ink-soft); }
+  .sec-body :global(.tech-steps b) { color: var(--ink); }
+  .back { margin-top: 34px; }
+  @media (max-width: 960px) { .tech-grid { grid-template-columns: 1fr; } .toc { position: static; max-height: none; } .sec-body { padding-left: 4px; } }
+  @media (max-width: 560px) { .sec-body :global(.tech-table th), .sec-body :global(.tech-table td) { display: block; width: auto; padding: 4px 0; border: 0; } .sec-body :global(.tech-table tr) { display: block; border-top: 1px solid var(--ink-soft); padding: 10px 0; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Teacup from "../components/Teacup.astro";
+---
+<Base title="Page not found" description="That page is not on the tea table." path="/404">
+  <section class="nf">
+    <div class="wrap nf-in">
+      <p class="num" aria-hidden="true">404</p>
+      <div class="nf-copy">
+        <p class="stamp-label">Error</p>
+        <h1>This cup is <span class="ital">empty.</span></h1>
+        <p class="lede">The page you are looking for is not on the tea table. Let us take you back to the party.</p>
+        <a class="btn btn-big" href="/">Back to the home page</a>
+      </div>
+      <div class="cup"><Teacup /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding: clamp(50px, 9vw, 120px) 0; }
+  .nf-in { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(24px, 5vw, 70px); align-items: center; }
+  .num { font: 900 clamp(7rem, 20vw, 17rem)/.8 var(--font-display); color: transparent; -webkit-text-stroke: 4px var(--ink); margin: 0; }
+  .nf-copy { display: grid; gap: 20px; justify-items: start; }
+  .cup { transform: rotate(6deg); }
+  @media (max-width: 860px) { .nf-in { grid-template-columns: 1fr; } .cup { display: none; } }
+</style>

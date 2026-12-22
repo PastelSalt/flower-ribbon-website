@@ -1,0 +1,49 @@
+---
+// Hero collage: the real app window on a cabinet card, taped down, tied with a ribbon.
+import { Image } from "astro:assets";
+import SoulGem from "./SoulGem.astro";
+import shot from "../assets/app/home-tea.png";
+---
+<div class="collage">
+  <figure class="card">
+    <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+    <div class="win">
+      <Image src={shot} alt="The Flower Ribbon app window on its Home page in the Tea Party theme" widths={[640, 900, 1200]} sizes="(max-width: 940px) 92vw, 560px" format="webp" quality={86} loading="eager" />
+    </div>
+    <figcaption class="type">Fig. 0 &mdash; the real window, not a mock-up</figcaption>
+  </figure>
+
+  <svg class="ribbon" viewBox="0 0 600 560" aria-hidden="true" focusable="false">
+    <path class="band" d="M-30 430 C90 404 190 470 320 446 S520 396 640 424" fill="none" stroke="#21160e" stroke-width="46" stroke-linecap="butt" />
+    <path class="band" d="M-30 430 C90 404 190 470 320 446 S520 396 640 424" fill="none" stroke="#e3a92c" stroke-width="38" stroke-linecap="butt" />
+    <path class="band" d="M-30 421 C90 395 190 461 320 437 S520 387 640 415" fill="none" stroke="#f6d77a" stroke-width="5" stroke-linecap="butt" opacity=".85" />
+    <g class="bow" transform="translate(150 452)" stroke="#21160e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path class="tail" d="M-6 8 C-30 52 -34 92 -70 140 L-40 134 L-28 164 C-4 112 0 62 10 10Z" fill="#e3a92c" />
+      <path class="tail" d="M6 8 C26 46 44 80 84 120 L56 126 L62 156 C22 112 8 60 -2 10Z" fill="#d49a22" />
+      <path d="M0 0 C-30 -58 -96 -64 -100 -24 C-104 16 -40 20 0 0Z" fill="#e3a92c" />
+      <path d="M0 0 C30 -58 96 -64 100 -24 C104 16 40 20 0 0Z" fill="#e3a92c" />
+      <path d="M-74 -30 C-56 -40 -28 -28 -10 -8 M74 -30 C56 -40 28 -28 10 -8" fill="none" stroke-width="2.4" />
+      <ellipse rx="23" ry="20" cy="-2" fill="#f0bd3d" />
+      <path d="M-12 -8 C-6 -14 4 -14 10 -9" fill="none" stroke-width="2.4" />
+    </g>
+  </svg>
+
+  <div class="gem-pos"><SoulGem size={96} /></div>
+  <p class="scribble type" aria-hidden="true">it really is this simple &rarr;</p>
+</div>
+
+<style>
+  .collage { position: relative; width: 100%; max-width: 600px; aspect-ratio: 600 / 600; justify-self: end; }
+  .card { position: absolute; left: 4%; top: 3%; width: 88%; margin: 0; padding: 16px 16px 58px; background: var(--card); border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-3.2deg); }
+  .card::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--ink); pointer-events: none; opacity: .5; }
+  .win { border: 2px solid var(--ink); background: #fff; line-height: 0; }
+  .win :global(img) { width: 100%; height: auto; display: block; }
+  figcaption { position: absolute; left: 20px; bottom: 14px; color: var(--ink-soft); font-size: .7rem; }
+  .tape { position: absolute; width: 96px; height: 26px; background: color-mix(in srgb, var(--mustard) 62%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); z-index: 3; }
+  .t1 { left: -34px; top: 14px; transform: rotate(-38deg); }
+  .t2 { left: 42%; top: -14px; transform: rotate(-3deg); width: 84px; }
+  .ribbon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; transform: rotate(-3.2deg); transform-origin: 50% 50%; }
+  .gem-pos { position: absolute; left: -3%; bottom: 3%; z-index: 5; transform: rotate(-10deg); }
+  .scribble { position: absolute; right: 2%; bottom: -1%; color: var(--accent-text); transform: rotate(-4deg); z-index: 5; font-size: .78rem; }
+  @media (max-width: 940px) { .collage { max-width: 480px; justify-self: center; } }
+</style>

@@ -1,0 +1,31 @@
+---
+// Social preview card (1200x630). Rendered once to public/og.png with a headless browser, then this page is removed.
+import "../styles/global.css";
+import Collage from "../components/Collage.astro";
+---
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>og</title></head>
+<body class="og">
+  <div class="ogcard">
+    <div class="copy">
+      <p class="stamp-label">Free steganography tool</p>
+      <h1>Hide your files inside an <span class="ital">ordinary</span> photo.</h1>
+      <p class="sub">Locked with a password. Offline, portable, open source.</p>
+      <p class="line type">Flower Ribbon &middot; flower-ribbon.vercel.app</p>
+    </div>
+    <div class="art"><Collage /></div>
+  </div>
+  <div class="checker bottom"></div>
+</body>
+</html>
+<style is:global>
+  body.og { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
+  .og .ogcard { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; height: 598px; padding: 0 60px 0 70px; }
+  .og h1 { font-size: 78px; max-width: 9.5ch; margin: 18px 0 20px; }
+  .og .sub { font-size: 25px; color: var(--ink-soft); margin: 0 0 22px; max-width: 24ch; line-height: 1.4; }
+  .og .line { color: var(--accent-text); margin: 0; font-size: 1rem; }
+  .og .art { width: 480px; justify-self: end; margin-right: 10px; }
+  .og .checker.bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; }
+  .og *, .og *::before, .og *::after { animation: none !important; }
+  .og .collage { max-width: 470px; margin-top: 46px; }
+</style>

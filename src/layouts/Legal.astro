@@ -1,0 +1,43 @@
+---
+// Shared shell for the terms, privacy and licence pages.
+import Base from "./Base.astro";
+import { legalPages, legalUpdated, site } from "../data/site";
+
+interface Props { title: string; description: string; path: string; intro: string }
+const { title, description, path, intro } = Astro.props;
+---
+<Base title={title} description={description} path={path}>
+  <section class="legal-hero">
+    <div class="wrap legal-col">
+      <h1>{title}</h1>
+      <p class="lede">{intro}</p>
+      <p class="type updated">Last updated {legalUpdated}</p>
+    </div>
+  </section>
+  <div class="checker" aria-hidden="true"></div>
+  <section class="legal-body">
+    <div class="wrap legal-col">
+      <slot />
+      <h2>Questions</h2>
+      <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or open an issue on <a href={site.issuesUrl} rel="noopener">GitHub</a>. Issues are public, so leave out passwords, private files and personal details. Report security problems by email, not in a public issue.</p>
+      <p class="type others">{legalPages.filter((p) => p.href !== path).map((p) => <a href={p.href}>{p.label}</a>)}<a href="/">Back to the home page</a></p>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .legal-hero { padding-top: clamp(44px, 6vw, 88px); padding-bottom: clamp(32px, 4vw, 52px); }
+  .legal-col { display: grid; gap: 16px; }
+  .legal-col > * { max-width: 68ch; margin-block: 0; }
+  .legal-hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+  .updated { color: var(--accent-text); }
+  .legal-body { padding-top: clamp(32px, 4vw, 52px); }
+  .legal-body h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-top: 26px; padding-top: 20px; border-top: 3px double var(--ink); }
+  .legal-body h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .legal-body p, .legal-body li { color: var(--ink-soft); }
+  .legal-body ul { padding-left: 22px; display: grid; gap: 8px; }
+  .legal-body a { color: var(--accent-text); }
+  .legal-body strong { color: var(--ink); }
+  .legal-body code { font-family: var(--font-type); font-size: .9em; overflow-wrap: anywhere; }
+  .others { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px !important; }
+</style>
