@@ -29,8 +29,9 @@ fnm exec --using=24 cmd /c "npm run build"    # static output in dist/
 | `tools/og.astro.txt` | Source of the social card. To regenerate `public/og.png`: copy it to `src/pages/og.astro`, build, run `astro preview`, then `msedge --headless=new --window-size=1200,630 --screenshot=public/og.png http://127.0.0.1:4321/og`, and delete the page again. |
 
 ## Download link
-The buttons point to `https://github.com/PastelSalt/flower-ribbon/releases/latest`. Publish a GitHub release with the portable zip and
-`SHA256SUMS.txt` attached and the site picks it up with no change.
+The buttons download the zip directly: `site.downloadUrl` in `src/data/site.ts` is built from `appVersion`.
+For a new version, first publish the GitHub release `v<version>` with `flower-ribbon-v<version>-win64-portable.zip`
+and `SHA256SUMS.txt` attached, then change `appVersion`, or the buttons will 404.
 
 ## Deploy
 Vercel project `flower-ribbon`, framework Astro, output `dist`. `vercel.json` adds security headers and long caching for `/_astro/*`.

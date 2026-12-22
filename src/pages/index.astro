@@ -92,7 +92,7 @@ const faqs = [
         <h1 class="rise" style="--i:1">Hide your files inside an <span class="ital">ordinary</span> photo.</h1>
         <p class="lede">Lock files with a password, tuck them into a picture that looks completely normal, and open them again whenever you like. Nothing leaves your computer.</p>
         <div class="cta">
-          <a class="btn btn-big" href={site.releaseUrl} rel="noopener">
+          <a class="btn btn-big" href={site.downloadUrl} rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 3v13m-6-6 6 6 6-6M4 21h16" /></svg>
             Download for Windows
           </a>
@@ -246,17 +246,17 @@ const faqs = [
         <div class="t-main">
           <p class="sec-label">Free download</p>
           <h2>Take a seat.</h2>
-          <p>Get the portable zip from the latest GitHub release. Unzip it anywhere and double-click <b>Flower Ribbon.exe</b>. No installer, no account.</p>
+          <p>You get a portable zip. Unzip it anywhere and double-click <b>Flower Ribbon.exe</b>. No installer, no account.</p>
           <div class="cta">
-            <a class="btn btn-big" href={site.releaseUrl} rel="noopener">
+            <a class="btn btn-big" href={site.downloadUrl} rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 3v13m-6-6 6 6 6-6M4 21h16" /></svg>
-              Download from GitHub
+              Download the zip
             </a>
             <a class="btn btn-plain btn-big" href={site.repoUrl} rel="noopener">View the source</a>
           </div>
           <ul class="dl-list">
             <li><b>Needs:</b> {site.requirements}</li>
-            <li><b>Verify:</b> the release lists a SHA-256 checksum for every file. Compare it before you run.</li>
+            <li><b>Verify:</b> the <a href={`${site.releasesUrl}/tag/v${site.appVersion}`} rel="noopener">release page</a> lists SHA-256 checksums. Compare them before you run.</li>
             <li><b>Also inside:</b> <code>ribbon-cli.exe</code>, a command-line version for scripts.</li>
           </ul>
         </div>
